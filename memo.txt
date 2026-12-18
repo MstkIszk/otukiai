@@ -1,0 +1,91 @@
+
+
+laa1720960-otukiai
+AsaKyu313Ore
+
+
+id:achamaweb
+mail:info@achamaweb.tech
+pass:U33N8L37
+
+
+
+>ssh weblike.jp-achama@ssh-1.lolipop.jp -p2222
+パスワード	OxXiOGKs3OVJAQ2K9OLmACXFSZu9fyyJ
+
+
+
+ .gitignore を編集
+
+```
+*.log
+.DS_Store
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+/storage/pail
+/vendor
+Homestead.json
+Homestead.yaml
+Thumbs.db
+
+.vemto_settings
+```
+
+
+リポジトリ初期化とリモート設定
+
+git init でローカルリポジトリを作成（初回は master で作成され、その後 git branch -M main で main に改名）。
+
+git remote add origin [https://github.com/MstkIszk/otukiai.git](https://github.com/MstkIszk/otukiai.git) でGitHubリポジトリを紐付け。
+
+※ git rm -r --cached ... 2>$null はbash環境で $null が解釈できず警告が出たが、初回コミット前だったため実害なし。
+
+除外対象の確認と初回コミット
+
+.gitignore により vendor/、.env、キャッシュ・ログ類を除外したうえで git add .（59ファイル追加）。
+
+初回コミット前に git config --global user.name / user.email を設定し、git commit を完了（acf28d0）。
+
+認証とリモート履歴の統合（fetch first 〜 コンフリクト解消）
+
+GitHubのHTTPS認証はユーザー名 MstkIszk ＋ Personal Access Token（PAT）で通過。
+
+リモート側の初期コミット（f3e1466）と履歴が分かれていたため、git fetch origin で確認後、git pull --no-rebase origin main --allow-unrelated-histories を実行。
+
+.gitignore の競合は git checkout --ours .gitignore でローカル版を採用し、git add .gitignore → git commit（170facd）で解消。
+
+初回Push完了
+
+git push -u origin main により f3e1466..170facd が反映され、origin/main との追跡設定も完了。
+
+次回以降の運用メモ（無駄を省くポイント）
+サーバー側での pager エラー対策: ロリポップSSHで git log / git branch 時に cannot run pager が出る場合は、git config --global core.pager cat を設定しておくと出力が止まりません。
+
+認証の簡略化: HTTPSで毎回PAT入力を求められないよう、SSH鍵登録＋ git remote set-url origin git@github.com:MstkIszk/otukiai.git へ切り替える選択肢もあります。
+
+更新サイクル: 以降は git add . → git commit -m "..." → git push の3ステップで反映できます。
+
+
+
+
+
+
