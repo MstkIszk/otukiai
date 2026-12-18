@@ -59,22 +59,6 @@
         let lastName = nameEl.value;     // 直前に確認した相手先名の値
         let kanaManuallyEdited = false;// ユーザーがカナ欄を手動編集したかどうかのフラグ
 
-        // 辞書ディレクトリ（/dict/）のパスを URL から正規化して取得
-        const rawDicUrl = @json(asset('dict'));
-        //let dicPath = '/dict/';
-
-        //try {
-        //    // スキーム（http:// / https://）が無い場合は補ってから pathname を抽出
-        //    const normalizedUrl = /^https?:\/\//i.test(rawDicUrl)
-        //        ? rawDicUrl
-        //        : 'http://' + rawDicUrl.replace(/^\/+/, '');
-        //    const parsed = new URL(normalizedUrl);
-        //    dicPath = parsed.pathname.replace(/\/?$/, '/');
-        //} catch (e) {
-        //    // URL 解析に失敗した場合はパス文字列として整形して利用
-        //    dicPath = ('/' + rawDicUrl.replace(/^\/+/, '')).replace(/\/?$/, '/');
-        //}
-
         // ひらがな（U+3041〜U+3096）をカタカナへ変換するフォールバック関数
         const hiraToKata = (str) => str.replace(/[\u3041-\u3096]/g, (ch) =>
             String.fromCharCode(ch.charCodeAt(0) + 0x60)
@@ -151,14 +135,26 @@
         });
 
         // 辞書を読み込んでトークナイザを構築
-		const dicPath = 'https://hot-naniai.lix.jp/doc/dict/';
-        kuromoji.builder({ dicPath }).build((err, builtTokenizer) => {
+        const remoteDictBase = 'https://hot-naniai.lix.jp/doc/dict/';
+        const origOpen = XMLHttpRequest.prototype.open;
+
+        // kuromoji.js が自オリジン配下へ要求する辞書リクエストだけを別オリジンへ差し替える
+        XMLHttpRequest.prototype.open = function (method, url, ...rest) {
+            const urlStr = String(url);
+            const dictMatch = urlStr.match(/([^/]+\.dat\.gz)(?:\?.*)?$/);
+            const targetUrl = dictMatch ? (remoteDictBase + dictMatch[1]) : url;
+            return origOpen.call(this, method, targetUrl, ...rest);
+        };
+
+        kuromoji.builder({ dicPath: 'dict/' }).build((err, builtTokenizer) => {
+            // 構築完了・失敗どちらでも元の XHR.open に戻す
+            XMLHttpRequest.prototype.open = origOpen;
+
             if (err) {
                 console.error('kuromoji 辞書の読み込みに失敗しました:', err);
                 return;
             }
             tokenizer = builtTokenizer;
-            // 初期表示時（編集画面やバリデーション戻り時）に名前がありカナが空なら補完
             if (nameEl.value.trim() !== '' && kanaEl.value.trim() === '') {
                 applyKana(false);
             }
