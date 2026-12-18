@@ -61,19 +61,19 @@
 
         // 辞書ディレクトリ（/dict/）のパスを URL から正規化して取得
         const rawDicUrl = @json(asset('dict'));
-        let dicPath = '/dict/';
+        //let dicPath = '/dict/';
 
-        try {
-            // スキーム（http:// / https://）が無い場合は補ってから pathname を抽出
-            const normalizedUrl = /^https?:\/\//i.test(rawDicUrl)
-                ? rawDicUrl
-                : 'http://' + rawDicUrl.replace(/^\/+/, '');
-            const parsed = new URL(normalizedUrl);
-            dicPath = parsed.pathname.replace(/\/?$/, '/');
-        } catch (e) {
-            // URL 解析に失敗した場合はパス文字列として整形して利用
-            dicPath = ('/' + rawDicUrl.replace(/^\/+/, '')).replace(/\/?$/, '/');
-        }
+        //try {
+        //    // スキーム（http:// / https://）が無い場合は補ってから pathname を抽出
+        //    const normalizedUrl = /^https?:\/\//i.test(rawDicUrl)
+        //        ? rawDicUrl
+        //        : 'http://' + rawDicUrl.replace(/^\/+/, '');
+        //    const parsed = new URL(normalizedUrl);
+        //    dicPath = parsed.pathname.replace(/\/?$/, '/');
+        //} catch (e) {
+        //    // URL 解析に失敗した場合はパス文字列として整形して利用
+        //    dicPath = ('/' + rawDicUrl.replace(/^\/+/, '')).replace(/\/?$/, '/');
+        //}
 
         // ひらがな（U+3041〜U+3096）をカタカナへ変換するフォールバック関数
         const hiraToKata = (str) => str.replace(/[\u3041-\u3096]/g, (ch) =>
@@ -151,6 +151,7 @@
         });
 
         // 辞書を読み込んでトークナイザを構築
+		const dicPath = 'https://hot-naniai.lix.jp/doc/dict/';
         kuromoji.builder({ dicPath }).build((err, builtTokenizer) => {
             if (err) {
                 console.error('kuromoji 辞書の読み込みに失敗しました:', err);
