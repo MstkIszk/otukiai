@@ -148,44 +148,74 @@
         <a href="{{ route('family-events.create') }}" class="btn btn-sm">+ 家族イベント登録</a>
     </div>
 
-    <table>
-        <thead>
-        <tr>
-            <th>日付</th>
-            <th>種別</th>
-            <th>イベント名</th>
-            <th>メモ</th>
-            <th>操作</th>
-        </tr>
-        </thead>
-        <tbody>
-        @forelse ($familyEvents as $ev)
+    {{-- 自分の家族イベントリスト --}}
+    <form method="GET" action="{{ route('dashboard.export-list') }}" target="_blank">
+        <div class="section-header">
+            <h2>自分の家族イベントリスト</h2>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="submit" class="btn btn-secondary btn-sm">一覧作成（PDF出力）</button>
+                <a href="{{ route('family-events.create') }}" class="btn btn-sm">+ 家族イベント登録</a>
+            </div>
+        </div>
+        <table>
+            <thead>
             <tr>
-                <td style="white-space: nowrap;">
-                    {{ \Illuminate\Support\Carbon::parse($ev->event_date)->format('Y-m-d') }}
-                </td>
-                <td>
-                    @if (!empty($ev->event_type))
-                        <span class="badge">{{ $ev->event_type }}</span>
-                    @else
-                        <span class="muted">-</span>
-                    @endif
-                </td>
-                <td><strong>{{ $ev->title }}</strong></td>
-                <td>{{ $ev->memo ?: '-' }}</td>
-                <td style="white-space: nowrap;">
-                    <a href="{{ route('family-events.edit', $ev) }}" class="btn btn-secondary btn-sm">編集</a>
-                </td>
+                <th style="width: 36px; text-align: center;">
+                    <input type="checkbox" id="check-all-events" title="すべて選択">
+                </th>
+                <th>日付</th>
+                <th>種別</th>
+                <th>イベント名</th>
+                <th>メモ</th>
+                <th>操作</th>
             </tr>
-        @empty
-            <tr>
-                <td colspan="5" class="muted" style="text-align: center; padding: 20px;">
-                    登録されている家族イベントはありません。
-                </td>
-            </tr>
-        @endforelse
-        </tbody>
-    </table>
-</div>
+            </thead>
+            <tbody>
+            @forelse ($familyEvents as $ev)
+                <tr>
+                    <td style="text-align: center;">
+                        <input type="checkbox" name="event_ids[]" value="{{ $ev->id }}" class="event-checkbox">
+                    </td>
+
+                    <td style="white-space: nowrap;">
+                        {{ \Illuminate\Support\Carbon::parse($ev->event_date)->format('Y-m-d') }}
+                    </td>
+                    <td>
+                        @if (!empty($ev->event_type))
+                            <span class="badge">{{ $ev->event_type }}</span>
+                        @else
+                            <span class="muted">-</span>
+                        @endif
+                    </td>
+                    <td><strong>{{ $ev->title }}</strong></td>
+                    <td>{{ $ev->memo ?: '-' }}</td>
+                    <td style="white-space: nowrap;">
+                        <a href="{{ route('family-events.edit', $ev) }}" class="btn btn-secondary btn-sm">編集</a>
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="5" class="muted" style="text-align: center; padding: 20px;">
+                        登録されている家族イベントはありません。
+                    </td>
+                </tr>
+            @endforelse
+            </tbody>
+        </table>
+    </form>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const checkAll = document.getElementById('check-all-events');
+        if (!checkAll) return;
+
+        checkAll.addEventListener('change', () => {
+            document.querySelectorAll('.event-checkbox').forEach((cb) => {
+                cb.checked = checkAll.checked;
+            });
+        });
+    });
+    </script>
+
 </body>
 </html>

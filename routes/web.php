@@ -42,6 +42,10 @@ Route::middleware('auth')->group(function () {
         Route::delete('/{transaction}', [TransactionController::class, 'destroy'])->name('destroy');  // 削除処理
     });
 
+    //  やり取り一覧表のPDF作成
+    Route::get('/dashboard/export-list', [DashboardController::class, 'exportList'])
+        ->name('dashboard.export-list');
+
     // 家族イベント用（FamilyEventController を作成・使用している場合）
     Route::resource('family-events', FamilyEventController::class);
 });

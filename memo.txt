@@ -14,6 +14,12 @@ pass:U33N8L37
 パスワード	OxXiOGKs3OVJAQ2K9OLmACXFSZu9fyyJ
 
 
+データベース名	LAA1720960-achamaweb
+データベースホスト	mysql84-2.lolipop.lan
+データベースバージョン	8.4
+ユーザー名	LAA1720960
+pass : AsaKyu313Ore
+
 
  .gitignore を編集
 
@@ -76,6 +82,8 @@ GitHubのHTTPS認証はユーザー名 MstkIszk ＋ Personal Access Token（PAT�
 初回Push完了
 
 git push -u origin main により f3e1466..170facd が反映され、origin/main との追跡設定も完了。
+
+
 
 次回以降の運用メモ（無駄を省くポイント）
 サーバー側での pager エラー対策: ロリポップSSHで git log / git branch 時に cannot run pager が出る場合は、git config --global core.pager cat を設定しておくと出力が止まりません。
