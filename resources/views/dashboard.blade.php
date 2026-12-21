@@ -143,20 +143,8 @@
     </div>
 
     {{-- 自分の家族イベントリスト --}}
-    <div class="section-header">
-        <h2>自分の家族イベントリスト</h2>
-        <a href="{{ route('family-events.create') }}" class="btn btn-sm">+ 家族イベント登録</a>
-    </div>
-
-    {{-- 自分の家族イベントリスト --}}
     <form method="GET" action="{{ route('dashboard.export-list') }}" target="_blank">
-        <div class="section-header">
-            <h2>自分の家族イベントリスト</h2>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <button type="submit" class="btn btn-secondary btn-sm">一覧作成（PDF出力）</button>
-                <a href="{{ route('family-events.create') }}" class="btn btn-sm">+ 家族イベント登録</a>
-            </div>
-        </div>
+        <h2>自分の家族イベントリスト</h2>
         <table>
             <thead>
             <tr>
@@ -202,8 +190,14 @@
             @endforelse
             </tbody>
         </table>
+        <div class="section-header">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="submit" class="btn btn-secondary btn-sm">一覧作成（PDF出力）</button>
+                <a href="{{ route('family-events.create') }}" class="btn btn-sm">+ 家族イベント登録</a>
+            </div>
+        </div>
     </form>
-    
+
     <script>
     document.addEventListener('DOMContentLoaded', () => {
         const checkAll = document.getElementById('check-all-events');

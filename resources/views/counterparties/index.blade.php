@@ -149,6 +149,7 @@
 </head>
 <body>
 <div class="container">
+    <x-home-link class="btn btn-secondary" />
     <div class="page-header">
         <h1>お付き合いノート</h1>
         <div class="header-actions">

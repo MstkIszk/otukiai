@@ -202,9 +202,7 @@ class CounterpartyController extends Controller
             fn ($v) => !is_null($v) && $v !== ''
         );
 
-        return redirect()
-            ->route('home', $savedState)
-            ->with('status', '付き合い先を更新しました。');
+        return redirect()->route('counterparties.index')->with('status', '付き合い先を更新しました。');
     }
 
     /**
